@@ -1,7 +1,10 @@
 name: release
+# Publishes a GitHub release (skill zips + plugin zip) whenever main has a plugin
+# version that has no release yet. Bump the version with tools/release.py and push.
 on:
   push:
-    tags: ["v*"]
+    branches: [main]
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -11,14 +14,25 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: ${{ github.event.repository.name }}
+      - name: Read version and check for an existing release
+        id: v
+        working-directory: ${{ github.event.repository.name }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(python3 -c "import json;print(json.load(open('.claude-plugin/plugin.json'))['version'])")
+          echo "tag=v$V" >> "$GITHUB_OUTPUT"
+          if gh release view "v$V" >/dev/null 2>&1; then echo "exists=yes" >> "$GITHUB_OUTPUT"; else echo "exists=no" >> "$GITHUB_OUTPUT"; fi
       - name: Build skill zips and plugin zip
+        if: steps.v.outputs.exists == 'no'
         working-directory: ${{ github.event.repository.name }}
         run: |
           python3 tools/package_skills.py . --out ../dist
           zip -qr "../dist/${{ github.event.repository.name }}-plugin.zip" . -x '.git/*' '.github/*' 'tools/*' 'tests/*'
           ls -l ../dist
       - name: Publish the release
+        if: steps.v.outputs.exists == 'no'
         working-directory: ${{ github.event.repository.name }}
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" ../dist/*.zip --title "$GITHUB_REF_NAME" --notes-file .github/RELEASE_NOTES.md
+        run: gh release create "${{ steps.v.outputs.tag }}" ../dist/*.zip --target "$GITHUB_SHA" --title "${{ steps.v.outputs.tag }}" --notes-file .github/RELEASE_NOTES.md

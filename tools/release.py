@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Cut a release: bump the plugin's version (users only receive updates when it changes) and add a
-CHANGELOG heading. Then commit, tag v<version> and push.
+CHANGELOG heading. Then commit and push to main; the release workflow publishes the GitHub release with the zips.
 Usage: python3 tools/release.py patch|minor|major "One line on what changed"
 """
 import json
@@ -28,8 +28,7 @@ def main():
     old = cl.read_text() if cl.exists() else "# Changelog\n"
     head, _, rest = old.partition("\n")
     cl.write_text(f"{head}\n\n## {data['version']} ({date.today()})\n- {note}\n{rest}")
-    print(f"{data['name']} {data['version']}. Next: git commit -am 'Release {data['version']}' && "
-          f"git tag v{data['version']} && git push --follow-tags")
+    print(f"{data['name']} {data['version']}. Next: git commit -am 'Release {data['version']}' && git push. The release workflow publishes v{data['version']} with the zips.")
 
 
 if __name__ == "__main__":
