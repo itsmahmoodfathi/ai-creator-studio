@@ -1,4 +1,4 @@
-"""Shared helpers for creator-studio scripts. Standard library only; media work goes through ffmpeg."""
+"""Shared helpers for ai-creator-studio scripts. Standard library only; media work goes through ffmpeg."""
 import json
 import os
 import shutil

@@ -1,4 +1,4 @@
-# Creator Studio
+# AI Creator Studio
 
 Your AI content studio, customised to you. Record your voice or a take; get a finished, branded video,
 a carousel, a cover and a posting pack, with every render checked before you see it.
@@ -8,7 +8,7 @@ a carousel, a cover and a posting pack, with every render checked before you see
 In Claude Code:
 ```
 /plugin marketplace add itsmahmoodfathi/plugins
-/plugin install creator-studio@itsmahmoodfathi
+/plugin install ai-creator-studio@itsmahmoodfathi
 ```
 Update later with `/plugin marketplace update itsmahmoodfathi`. For claude.ai or other assistants, `python3 tools/package_skills.py` makes one zip per skill.
 

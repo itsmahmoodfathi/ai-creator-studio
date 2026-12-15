@@ -79,7 +79,7 @@ def main():
         print(json.dumps(report, indent=2))
         return 0
     missing_required = False
-    print(f"creator-studio {report['plugin']['version']}")
+    print(f"ai-creator-studio {report['plugin']['version']}")
     for name, info in report["tools"].items():
         mark = "ok " if info["found"] else ("MISSING" if info["required"] else "-- ")
         print(f"  [{mark}] {name:12} {info['why']}")
