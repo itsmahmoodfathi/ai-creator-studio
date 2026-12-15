@@ -28,10 +28,11 @@ def main():
         if not md.is_file():
             continue
         tmp = Path(tempfile.mkdtemp()) / skill.name
-        shutil.copytree(skill, tmp)
+        shutil.copytree(skill, tmp, ignore=shutil.ignore_patterns("__pycache__"))
         for d in shared:
-            shutil.copytree(plugin / d, tmp / d, ignore=shutil.ignore_patterns("__pycache__"))
+            shutil.copytree(plugin / d, tmp / d, ignore=shutil.ignore_patterns("__pycache__"), dirs_exist_ok=True)
         text = md.read_text(encoding="utf-8")
+        text = text.replace("${CLAUDE_PLUGIN_ROOT}/skills/" + skill.name + "/", "<this skill folder>/")
         text = text.replace("${CLAUDE_PLUGIN_ROOT}", "<this skill folder>")
         text = re.sub(r"\(if that text was not replaced by a path, the root is two folders above this file\)", "", text)
         (tmp / "SKILL.md").write_text(text, encoding="utf-8")

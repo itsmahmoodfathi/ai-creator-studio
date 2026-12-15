@@ -3,6 +3,20 @@
 Your AI content studio, customised to you. Record your voice or a take; get a finished, branded video,
 a carousel, a cover and a posting pack, with every render checked before you see it.
 
+## Easiest way: give your AI the link
+
+Paste this into Claude Code (the terminal, the desktop app or claude.ai/code):
+```
+Install the plugin from https://github.com/itsmahmoodfathi/ai-creator-studio
+```
+Or in Arabic, Claude understands it the same way:
+```
+نزّلي البلجن ده: https://github.com/itsmahmoodfathi/ai-creator-studio
+```
+Claude reads this page and runs the install for you. Then open a new session (or type `/reload-plugins`) and say what you want, for example "set up my studio".
+
+Using claude.ai, ChatGPT or another chat app? They cannot install from a link. Download the zips from the [latest release](https://github.com/itsmahmoodfathi/ai-creator-studio/releases/latest) and follow [Use it in chat apps](#use-it-in-chat-apps).
+
 ## Install
 
 In Claude Code:
@@ -36,6 +50,27 @@ Everything that is yours lives in your studio folder:
 - `studio/brand.json` colours, fonts, sizes, caption style, handle, platforms, post time
 - `studio/voice.md`, `studio/content-system.md`, `studio/taste.md`, `studio/learnings.md`
 - Change the carousel look by copying `templates/carousel/slide.html` into a post folder.
+
+
+## For AI assistants: how to install this plugin
+
+If a user gives you this repository's link and asks you to install it, run these two commands in a shell (or the same commands after `/plugin` inside Claude Code):
+```
+claude plugin marketplace add itsmahmoodfathi/plugins
+claude plugin install ai-creator-studio@itsmahmoodfathi
+```
+- If the marketplace already exists, run `claude plugin marketplace update itsmahmoodfathi` and then the install command.
+- If cloning fails with "Host key verification failed" (git over SSH), run the same commands with HTTPS for that run only: put `GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=url.https://github.com/.insteadOf GIT_CONFIG_VALUE_0=git@github.com:` in front of each command. Do not change the user's git or SSH settings.
+- Then tell the user to open a new session or type `/reload-plugins`, and name one thing to try.
+- Never ask the user for a password or token. The repositories are public.
+
+## Use it in chat apps
+
+Every [release](https://github.com/itsmahmoodfathi/ai-creator-studio/releases/latest) has one zip per skill (`ai-creator-studio-<skill>.zip`) and the whole plugin (`ai-creator-studio-plugin.zip`).
+
+- **claude.ai** (web or desktop): open **Plugins** in the sidebar (claude.ai/plugins), click **Add**, then **Upload plugin**, and pick `ai-creator-studio-plugin.zip`. If your sidebar shows **Customize** instead, go to Customize, Skills, **+**, **Create skill**, **Upload a skill**, and upload the skill zips one by one. Code execution must be on in Settings.
+- **ChatGPT**: open **Skills**, then **Create**, then **Upload from your computer**, and pick a skill zip. Repeat for each skill you want. On a work plan, an admin may need to allow custom skills.
+- **Codex, Gemini CLI, Cursor and other agents**: clone this repository; they read the `skills/*/SKILL.md` files and `AGENTS.md`-style instructions directly.
 
 ## License
 

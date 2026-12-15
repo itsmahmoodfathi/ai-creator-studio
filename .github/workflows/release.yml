@@ -1,0 +1,24 @@
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ${{ github.event.repository.name }}
+      - name: Build skill zips and plugin zip
+        working-directory: ${{ github.event.repository.name }}
+        run: |
+          python3 tools/package_skills.py . --out ../dist
+          zip -qr "../dist/${{ github.event.repository.name }}-plugin.zip" . -x '.git/*' '.github/*' 'tools/*' 'tests/*'
+          ls -l ../dist
+      - name: Publish the release
+        working-directory: ${{ github.event.repository.name }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" ../dist/*.zip --title "$GITHUB_REF_NAME" --notes-file .github/RELEASE_NOTES.md
