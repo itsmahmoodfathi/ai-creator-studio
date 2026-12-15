@@ -22,7 +22,7 @@ GENERIC = {
     "api key shape": re.compile(r"\b(sk-[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{30,}|ghp_[A-Za-z0-9]{30,})\b"),
     "phone number": re.compile(r"(?<!\d)\+?\d{1,3}[ -]?\(?\d{2,4}\)?[ -]?\d{3,4}[ -]?\d{4}(?!\d)"),
 }
-ALLOW_EMAIL = re.compile(r"(noreply@|@example\.com|@anthropic\.com)")
+ALLOW_EMAIL = re.compile(r"(noreply@|@example\.com|@anthropic\.com|^git@github\.com$)")
 BLOCK_EXT = re.compile(r"\.(otf|ttf|woff2?|mp4|mov|m4a|wav|mp3|png|jpe?g|gif|webp|heic|pdf|zip)$", re.I)
 
 
