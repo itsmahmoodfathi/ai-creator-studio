@@ -3,7 +3,7 @@
 Your AI content studio, customised to you. Record your voice or a take; get a finished, branded video,
 a carousel, a cover and a posting pack, with every render checked before you see it.
 
-**Do I need a folder first?** Make one empty folder for your studio (for example `my-studio`), open Claude Code in it and say "set up my studio". It asks a few questions and writes AGENTS.md, CLAUDE.md, HANDOFF.md and a `studio/` folder (brand kit, voice, content system) there. Your posts and files stay in that folder, never inside the plugin.
+**Do I need a folder first?** No. Open Claude Code anywhere and say "set up my studio". It creates your studio folder (`~/my-studio`, or uses the current folder if it is empty), asks a few questions and writes AGENTS.md, CLAUDE.md, HANDOFF.md and a `studio/` folder (brand kit, voice, content system) there. It ends by telling you which folder to open next time. Your posts and files stay there, never inside the plugin.
 
 ## Easiest way: give your AI the link
 

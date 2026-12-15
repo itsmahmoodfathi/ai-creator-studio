@@ -20,8 +20,9 @@ Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/doctor.py --update`.
 
 ## 2. Find or create the studio folder
 - If the current folder (or a parent) has `studio/brand.json`, this is a check-up: read it, show the current kit in 5 lines and ask what to change.
-- Otherwise ask once where the studio should live (default: the current folder) and copy the templates there:
-  `cp -n -R ${CLAUDE_PLUGIN_ROOT}/templates/project/. <folder>/` (never overwrite an existing file).
+- Otherwise pick the studio folder yourself, without asking: use the current folder only if it is empty or the creator said "here"; in any other case (home folder, Desktop, Downloads, another project) create `~/my-studio` (or `~/<studio-name>` once you know the name; add `-2` if it exists). Copy the templates there:
+  `mkdir -p <folder> && cp -n -R ${CLAUDE_PLUGIN_ROOT}/templates/project/. <folder>/` (never overwrite an existing file).
+- Work in that folder for the rest of the setup.
 
 ## 3. Interview (one message, numbered, each with a default they can accept)
 1. Studio or channel name, and handle.
@@ -38,6 +39,7 @@ Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/contrast.py` from the studio folder a
 
 ## 4. Finish
 - Show the folder tree and a 5-line summary of their kit.
+- Tell them where the studio lives and how to come back: "Next time, open Claude Code in `<folder>`" (Terminal: `cd <folder> && claude`; desktop app: choose that folder when you start a session).
 - Tell them the next step in one line: "Say: plan a post about <topic>."
 - Never put the creator's personal details, photos or fonts into the plugin folder or any public place.
 
