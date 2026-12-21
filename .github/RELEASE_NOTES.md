@@ -1,9 +1,7 @@
-**Claude Code:** paste `Install the plugin from https://github.com/itsmahmoodfathi/ai-creator-studio` into Claude Code, or run:
+**Install:** open the [README](https://github.com/itsmahmoodfathi/ai-creator-studio#install) and pick your AI tool. In Claude Code, paste:
 ```
-/plugin marketplace add itsmahmoodfathi/plugins
-/plugin install ai-creator-studio@itsmahmoodfathi
+Install the plugin from https://github.com/itsmahmoodfathi/ai-creator-studio
 ```
-**claude.ai:** Plugins, Add, Upload plugin, pick `ai-creator-studio-plugin.zip` (or upload the skill zips under Customize, Skills).
-**ChatGPT:** Skills, Create, Upload from your computer, pick a skill zip.
+**Already installed?** See [Update](https://github.com/itsmahmoodfathi/ai-creator-studio#update).
 
-Each `ai-creator-studio-<skill>.zip` is one self-contained skill. Changes: see CHANGELOG.md.
+**The files below** are for apps that need an upload: `ai-creator-studio-plugin.zip` is the whole plugin, and each other zip holds one skill. What changed: [CHANGELOG.md](https://github.com/itsmahmoodfathi/ai-creator-studio/blob/main/CHANGELOG.md).

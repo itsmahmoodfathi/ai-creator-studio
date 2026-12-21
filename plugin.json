@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ai-creator-studio",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "An AI content studio you customise: plan posts, write hooks and scripts, turn a voice note or camera take into a captioned vertical video, cut clips from long videos, build carousels and covers, check every render, and prepare a posting pack for 7 platforms. Your brand lives in your project, not in the plugin.",
   "author": {
     "name": "itsmahmoodfathi",
@@ -40,7 +40,7 @@
           "Plan a post about a topic I choose",
           "Turn my recording into a video"
         ],
-        "brandColor": "#E8590C",
+        "brandColor": "#C94A06",
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/icon.png"
       }

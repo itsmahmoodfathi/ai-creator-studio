@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0 (2026-12-22)
+- Works in more AI tools: Claude Code, Codex and ChatGPT desktop, Gemini CLI, Cursor and Copilot. New pages in English and Arabic with a demo and steps for each tool.
+- Clearer skill names: setup is `studio-setup`, plan is `plan-post`, voice-video is `voice-to-video`, camera-video is `camera-take-to-video`, long-video is `long-video-and-clips`, carousel is `make-carousel`, covers is `make-cover`, review is `check-render`, posting is `posting-pack`, ai-voice is `ai-voice-over`.
+- Voice videos now show your voice as a waveform that fills while it plays (`--no-wave` turns it off), with a bigger cover title.
+- Fixed: the Mac ffmpeg that cannot draw captions was reported as ready. The tool check now says so and gives the right install line.
+- Fixed: levelled audio could go over the peak limit after encoding, or stay too quiet.
+- Fixed: scripts were missing when the skills were installed one by one.
+- Carousels use the Chrome or Edge you already have. Works on Windows paths with spaces.
+
 ## 0.1.1 (2026-12-15)
 - Setup creates its own folder when not started in one, and ends by telling you which folder to open next time. README: install by link, chat-app zips.
 

@@ -93,7 +93,7 @@ def test_arabic(t):
     ass = (post / "out/captions.ass").read_text(encoding="utf-8")
     assert "Power" in ass and r"{\c" not in ass, "right-to-left captions must stay one colour"
     py("render_reel.py", "--audio", post / "media/voice.wav", "--ass", post / "out/captions.ass", "--cover", "هوك قصير",
-       "--out", post / "out", cwd=studio)
+       "--no-wave", "--out", post / "out", cwd=studio)
 
 
 def test_long_and_clips(t):
