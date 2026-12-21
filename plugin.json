@@ -1,0 +1,49 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ai-creator-studio",
+  "version": "0.1.1",
+  "description": "An AI content studio you customise: plan posts, write hooks and scripts, turn a voice note or camera take into a captioned vertical video, cut clips from long videos, build carousels and covers, check every render, and prepare a posting pack for 7 platforms. Your brand lives in your project, not in the plugin.",
+  "author": {
+    "name": "itsmahmoodfathi",
+    "url": "https://github.com/itsmahmoodfathi"
+  },
+  "homepage": "https://github.com/itsmahmoodfathi/ai-creator-studio",
+  "repository": "https://github.com/itsmahmoodfathi/ai-creator-studio",
+  "license": "MIT",
+  "keywords": [
+    "content-creation",
+    "video",
+    "reels",
+    "shorts",
+    "captions",
+    "carousel",
+    "arabic",
+    "rtl",
+    "ffmpeg",
+    "social-media"
+  ],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/studio-setup/SKILL.md",
+      "interface": {
+        "displayName": "AI Creator Studio",
+        "shortDescription": "From an idea or a voice note to a captioned video, carousel and posting pack",
+        "developerName": "itsmahmoodfathi",
+        "category": "Creativity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://github.com/itsmahmoodfathi/ai-creator-studio",
+        "defaultPrompt": [
+          "Set up my studio",
+          "Plan a post about a topic I choose",
+          "Turn my recording into a video"
+        ],
+        "brandColor": "#E8590C",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Package each skill as a self-contained zip for tools that take single skills
-(claude.ai Skills upload, Codex and other Agent Skills readers, or a plain download).
+"""Package each skill as one self-contained zip, for apps that take single skills (claude.ai, ChatGPT)
+or for a plain download.
 
-Each zip holds <skill>/SKILL.md plus the plugin's scripts/, references/ and templates/, with
-${CLAUDE_PLUGIN_ROOT} rewritten to the skill folder so paths still work outside a plugin.
+Skills in this repository may use files of a neighbour skill, written as ../<other-skill>/... in SKILL.md.
+Inside a zip the neighbour's files are copied to shared/<other-skill>/ and the path is rewritten, so every
+zip works on its own.
 Usage: python3 tools/package_skills.py [.] [--out dist]
 """
 import argparse
@@ -13,35 +14,42 @@ import tempfile
 import zipfile
 from pathlib import Path
 
+SKIP = shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store")
+NEIGHBOUR = re.compile(r"\.\./([a-z0-9][a-z0-9-]*)/")
+
+
+def build(skill, skills, out, prefix):
+    with tempfile.TemporaryDirectory() as t:
+        tmp = Path(t) / skill.name
+        shutil.copytree(skill, tmp, ignore=SKIP)
+        text = (skill / "SKILL.md").read_text(encoding="utf-8")
+        for other in sorted(set(NEIGHBOUR.findall(text))):
+            if not (skills / other).is_dir():
+                raise SystemExit(f"{skill.name}: ../{other}/ does not exist")
+            dst = tmp / "shared" / other
+            shutil.copytree(skills / other, dst, ignore=SKIP)
+            # one SKILL.md per zip: the neighbour's becomes a plain reference file
+            (dst / "SKILL.md").rename(dst / "INSTRUCTIONS.md")
+            text = text.replace(f"../{other}/SKILL.md", f"shared/{other}/INSTRUCTIONS.md").replace(f"../{other}/", f"shared/{other}/")
+        (tmp / "SKILL.md").write_text(text, encoding="utf-8")
+        z = out / f"{prefix}-{skill.name}.zip"
+        with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as zf:
+            for f in sorted(tmp.rglob("*")):
+                if f.is_file():
+                    zf.write(f, f.relative_to(tmp.parent))
+    return z
+
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("plugin", nargs="?", default=".")
     ap.add_argument("--out", default="dist")
     a = ap.parse_args()
-    plugin = Path(a.plugin).resolve()
-    out = Path(a.out)
-    out.mkdir(exist_ok=True)
-    shared = [d for d in ("scripts", "references", "templates") if (plugin / d).is_dir()]
-    for skill in sorted((plugin / "skills").iterdir()):
-        md = skill / "SKILL.md"
-        if not md.is_file():
-            continue
-        tmp = Path(tempfile.mkdtemp()) / skill.name
-        shutil.copytree(skill, tmp, ignore=shutil.ignore_patterns("__pycache__"))
-        for d in shared:
-            shutil.copytree(plugin / d, tmp / d, ignore=shutil.ignore_patterns("__pycache__"), dirs_exist_ok=True)
-        text = md.read_text(encoding="utf-8")
-        text = text.replace("${CLAUDE_PLUGIN_ROOT}/skills/" + skill.name + "/", "<this skill folder>/")
-        text = text.replace("${CLAUDE_PLUGIN_ROOT}", "<this skill folder>")
-        text = re.sub(r"\(if that text was not replaced by a path, the root is two folders above this file\)", "", text)
-        (tmp / "SKILL.md").write_text(text, encoding="utf-8")
-        z = out / f"{plugin.name}-{skill.name}.zip"
-        with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as zf:
-            for f in sorted(tmp.rglob("*")):
-                if f.is_file():
-                    zf.write(f, f.relative_to(tmp.parent))
-        print(z)
+    plugin, out = Path(a.plugin).resolve(), Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    skills = plugin / "skills"
+    for skill in sorted(p for p in skills.iterdir() if (p / "SKILL.md").is_file()):
+        print(build(skill, skills, out, plugin.name))
 
 
 if __name__ == "__main__":
