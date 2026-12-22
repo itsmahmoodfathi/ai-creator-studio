@@ -1,0 +1,21 @@
+name: mac
+# Separate from validate.yml: GitHub often has no free Mac machine, and that is not a failed test.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "0 7 1 * *"
+permissions:
+  contents: read
+jobs:
+  scripts:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: brew install ffmpeg-full
+      - run: pip install pillow
+      - run: python tests/run_tests.py
