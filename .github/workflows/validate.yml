@@ -2,26 +2,55 @@ name: validate
 on:
   push:
   pull_request:
+  schedule:
+    - cron: "0 6 1 * *"  # once a month: the AI tools and system packages change
+permissions:
+  contents: read
 jobs:
-  validate:
+  structure:
+    name: structure and privacy
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
-          python-version: "3.12"
-      - uses: actions/setup-node@v4
+          python-version: "3.13"
+      - uses: actions/setup-node@v7
         with:
-          node-version: "22"
+          node-version: "24"
       - name: Privacy check (generic patterns; the personal deny list stays local)
         run: python3 tools/privacy_check.py
-      - name: Plugin validation
+      - name: Skills, manifests, versions and links
+        run: |
+          pip install pyyaml
+          python3 tools/check_repo.py
+      - name: Claude Code validation
         run: |
           npm install -g @anthropic-ai/claude-code
           claude plugin validate .
-      - name: Install ffmpeg
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg
-      - name: Script smoke tests
-        run: |
-          pip install pillow playwright && python3 -m playwright install --with-deps chromium
-          bash tests/run_tests.sh
+  scripts:
+    name: scripts on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, python: "3.10" }
+          - { os: macos-latest, python: "3.13" }
+          - { os: windows-latest, python: "3.13" }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - name: ffmpeg (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto-core
+      - name: ffmpeg (macOS)
+        if: runner.os == 'macOS'
+        run: brew install ffmpeg-full
+      - name: ffmpeg (Windows)
+        if: runner.os == 'Windows'
+        run: choco install ffmpeg -y --no-progress
+      - run: pip install pillow
+      - run: python tests/run_tests.py

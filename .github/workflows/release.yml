@@ -1,6 +1,6 @@
 name: release
-# Publishes a GitHub release (skill zips + plugin zip) whenever main has a plugin
-# version that has no release yet. Bump the version with tools/release.py and push.
+# Publishes a GitHub release (one zip per skill plus the plugin zip) whenever main has a version
+# that has no release yet. Bump the version with tools/release.py and push.
 on:
   push:
     branches: [main]
@@ -11,7 +11,7 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           path: ${{ github.event.repository.name }}
       - name: Read version and check for an existing release
@@ -28,7 +28,7 @@ jobs:
         working-directory: ${{ github.event.repository.name }}
         run: |
           python3 tools/package_skills.py . --out ../dist
-          zip -qr "../dist/${{ github.event.repository.name }}-plugin.zip" . -x '.git/*' '.github/*' 'tools/*' 'tests/*'
+          zip -qr "../dist/${{ github.event.repository.name }}-plugin.zip" . -x '.git/*' '.github/*' 'tools/*' 'tests/*' 'assets/readme-*'
           ls -l ../dist
       - name: Publish the release
         if: steps.v.outputs.exists == 'no'
