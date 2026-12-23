@@ -86,14 +86,20 @@ def test_voice(t):
 
 
 def test_arabic(t):
-    script = "أول سطر في الفيديو\n\nالسطر التاني فيه Power BI\n\nالسطر التالت\n\nتابعني للمزيد\n"
+    script = "أول سطر في الفيديو\n\nالسطر التاني فيه Power BI\n\nClaude بيكتب الكابشن.\n\nتابعني للمزيد\n"
     studio, post = voice_post(t, "أول بوست", script, "rtl")
     py("transcribe.py", post / "media/voice.wav", post / "words.json", "--script", post / "script.txt", "--force-script", cwd=studio)
     py("captions.py", post / "words.json", post / "out", "--mode", "highlight", cwd=studio)
     ass = (post / "out/captions.ass").read_text(encoding="utf-8")
     assert "Power" in ass and r"{\c" not in ass, "right-to-left captions must stay one colour"
-    py("render_reel.py", "--audio", post / "media/voice.wav", "--ass", post / "out/captions.ass", "--cover", "هوك قصير",
+    assert "\u202BClaude بيكتب الكابشن.\u202C" in ass, "a right-to-left row must carry its direction"
+    py("render_reel.py", "--audio", post / "media/voice.wav", "--ass", post / "out/captions.ass", "--cover", "Claude كتب ده",
        "--no-wave", "--out", post / "out", cwd=studio)
+    assert "\u202BClaude" in (post / "out/v001/overlay.ass").read_text(encoding="utf-8"), "cover has no direction"
+    (post / "slides.json").write_text(json.dumps({"slides": [{"kind": "cta", "title": "تابعني."}]}), encoding="utf-8")
+    py("carousel.py", post / "slides.json", post / "cta", cwd=studio, ok=(0, 2))
+    page = (post / "cta/carousel-v001/slide-01.html").read_text(encoding="utf-8")
+    assert "<bdi dir='ltr'>@" in page, "the handle must keep its own order on a right-to-left slide"
 
 
 def test_long_and_clips(t):

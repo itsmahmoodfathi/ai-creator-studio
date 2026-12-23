@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.1 (2026-12-23)
+- Fixed Arabic captions and covers: the full stop is on the right side and lines that start with an English word read in order. The handle on the last carousel slide shows as @name.
+
 ## 0.2.0 (2026-12-22)
 - Works in more AI tools: Claude Code, Codex and ChatGPT desktop, Gemini CLI, Cursor and Copilot. New pages in English and Arabic with a demo and steps for each tool.
 - Clearer skill names: setup is `studio-setup`, plan is `plan-post`, voice-video is `voice-to-video`, camera-video is `camera-take-to-video`, long-video is `long-video-and-clips`, carousel is `make-carousel`, covers is `make-cover`, review is `check-render`, posting is `posting-pack`, ai-voice is `ai-voice-over`.

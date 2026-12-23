@@ -171,7 +171,7 @@ Your recordings and videos stay in your studio folder on your computer. The scri
 
 | Tool | How |
 |---|---|
-| Claude app | **Customize**, **Plugins**, then update the plugin |
+| Claude app | **Plugins**, then update the plugin |
 | Claude Code | `claude plugin marketplace update itsmahmoodfathi`, then `claude plugin update ai-creator-studio@itsmahmoodfathi` |
 | Codex | `codex plugin marketplace upgrade`, then the `codex plugin add` line again |
 | Gemini CLI | `gemini extensions update ai-creator-studio` |

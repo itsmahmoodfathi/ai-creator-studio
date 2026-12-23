@@ -134,3 +134,14 @@ def ass_color(h, alpha=0):
     """#RRGGBB -> ASS &HAABBGGRR."""
     r, g, b = hex_to_rgb(h)
     return f"&H{alpha:02X}{b:02X}{g:02X}{r:02X}"
+
+
+RTL_LETTERS = re.compile("[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFC]")
+
+
+def ass_rows(rows, brand):
+    """Caption rows as one .ass text. libass reads every row left to right unless told otherwise, which puts an Arabic
+    full stop on the wrong side and flips a row that starts with an English word, so each row carries its direction."""
+    if brand.get("direction") == "rtl" and RTL_LETTERS.search(" ".join(rows)):
+        rows = [f"\u202B{r}\u202C" for r in rows]
+    return r"\N".join(rows)

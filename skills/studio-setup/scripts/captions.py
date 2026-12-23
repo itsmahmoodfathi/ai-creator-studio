@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _common import ass_color, load_brand  # noqa: E402
+from _common import ass_color, ass_rows, load_brand  # noqa: E402
 
 
 def ts_srt(t):
@@ -121,10 +121,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             for k, w in enumerate(c):
                 end = c[k + 1]["start"] if k + 1 < len(c) else w["end"]
                 events.append(f"Dialogue: 0,{ts_ass(w['start'])},{ts_ass(max(end, w['start'] + 0.05))},Cap,,0,0,0,,"
-                              f"{{\\c{ass_color(active)}\\fscx130\\fscy130}}{esc(txt(w))}")
+                              f"{{\\c{ass_color(active)}\\fscx130\\fscy130}}{ass_rows([esc(txt(w))], brand)}")
             continue
         if mode == "card":
-            text = r"\N".join(" ".join(esc(txt(w)) for w in r) for r in rows)
+            text = ass_rows([" ".join(esc(txt(w)) for w in r) for r in rows], brand)
             events.append(f"Dialogue: 0,{ts_ass(c[0]['start'])},{ts_ass(c[-1]['end'])},Cap,,0,0,0,,{text}")
             continue
         for k, w in enumerate(flat):

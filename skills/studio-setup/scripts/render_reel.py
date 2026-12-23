@@ -25,7 +25,7 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _common import CAPTIONS_FIX, CAPTIONS_OK, ass_color, die, duration, load_brand, need, next_version_dir, run  # noqa: E402
+from _common import CAPTIONS_FIX, CAPTIONS_OK, ass_color, ass_rows, die, duration, load_brand, need, next_version_dir, run  # noqa: E402
 
 
 def wrap(text, width):
@@ -44,7 +44,7 @@ def wrap(text, width):
         if len(lines) > len(best):
             break
         best = lines
-    return r"\N".join(best)
+    return best
 
 
 def mix(a, b, share):
@@ -102,7 +102,7 @@ def overlay_ass(brand, W, H, base_ass, cover, cover_s, handle, dur, wave=None):
     events = wave_events(wave, brand, W, H, dur, t) if wave else []
     if cover:
         cover = cover.replace("{", "(").replace("}", ")").replace("\n", " ")
-        cover = wrap(cover, 15 if vertical else 30)
+        cover = ass_rows(wrap(cover, 15 if vertical else 30), brand)
         events.append(f"Dialogue: 1,{t(0)},{t(cover_s)},Cover,,0,0,0,,{{\\fad(0,250)}}{cover}")
     if handle and brand.get("handle"):
         events.append(f"Dialogue: 1,{t(0)},{t(dur)},Handle,,0,0,0,,{brand['handle']}")

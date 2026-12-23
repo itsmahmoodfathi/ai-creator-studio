@@ -17,11 +17,15 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _common import TEMPLATES, find_browser, load_brand, next_version_dir  # noqa: E402
+from _common import RTL_LETTERS, TEMPLATES, find_browser, load_brand, next_version_dir  # noqa: E402
 
 
 def slide_html(s, brand):
-    e = html.escape
+    def e(text):
+        """On a right-to-left page, text without a right-to-left letter (@name, English) keeps its own order."""
+        flip = brand.get("direction") == "rtl" and text and not RTL_LETTERS.search(text)
+        return f"<bdi dir='ltr'>{html.escape(text)}</bdi>" if flip else html.escape(text)
+
     k = s.get("kind", "body")
     if k == "cover":
         inner = (f"<div class='kicker'>{e(s.get('kicker',''))}</div><h1>{e(s['title'])}</h1>"
