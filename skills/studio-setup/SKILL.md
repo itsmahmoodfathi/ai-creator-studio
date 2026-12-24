@@ -10,6 +10,22 @@ Tools: `S` is the `scripts/` folder next to this SKILL.md. Use the full path whe
 The creator's own data (brand, voice, taste, posts) lives in THEIR project folder, never inside the plugin,
 so plugin updates never overwrite it.
 
+## The first card
+Ask these four together, with clickable choices if your tool has them, else as a short list with letters. In the person's own language and dialect. Leave out what you already know.
+
+| Question | Options |
+|---|---|
+| Where should your studio live? | On this computer (Recommended when you work in a folder here) · In an AI project (Recommended in a normal chat) · Both · In a private online repository · Just try it now |
+| What do you want to make first? | A video from my voice · A video from my camera · A carousel · A long video and clips |
+| Which language is your content in? | العربية · English · Both |
+| What should it look like? | Pick colours for me (Recommended) · I have brand colours · Match a picture I send |
+
+Show at most 4 places, only the ones that work from where you are. `references/guided-setup.md` has the full steps: read it before you create anything. If you cannot open it, use this card and the steps in this file.
+
+Two things every setup ends with, also without the guide:
+- **`studio/SETUP.md`** with the plugin version (from `VERSION` next to this file), where it lives, and the answers.
+- **In an AI project, or from a normal chat: one file, `My studio.md`,** as a download. It holds AGENTS.md, HANDOFF.md and the files in studio/, each part under a line `===== FILE: <path> =====`. Say where to add it (Claude: **Projects**, the project's files. ChatGPT: the project's **Sources**), and give a new one whenever something changes. Loose files in a chat's own storage are lost.
+
 ## 1. Check the computer (silently first)
 Only when you work on the creator's own computer. In a chat or a cloud session skip this step.
 Run `python3 S/doctor.py --update`.

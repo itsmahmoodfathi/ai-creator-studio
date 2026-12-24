@@ -7,7 +7,7 @@ Goal: anyone, in any AI tool, is ready in about two minutes without knowing what
 - **Use clickable choices when your tool has them**: AskUserQuestion in Claude Code and Cowork, the tappable question tool in Claude chat, request_user_input in Codex, ask_user in Gemini CLI, or the like. Up to 4 questions in a card, 2 to 4 options each, the recommended one first and marked "(Recommended)".
 - **No such tool, or it fails:** ask the same questions as a short numbered list with lettered options, so the person can answer "1a 2c 3a". Do not mention the missing tool.
 - At most two cards and one text question in the whole setup. Skip every question that the message, the files or the environment already answers.
-- Write in the language the person writes in. Keep button names exactly as the app shows them.
+- Write in the language and dialect the person writes in (Egyptian Arabic gets plain Egyptian Arabic), without decoration. Keep button names exactly as the app shows them.
 - No answer, "you choose", or a run with nobody to ask: take the recommended options, go on, and list them at the end as "I chose these, change any".
 - **Never hold a request hostage.** If the person already asked for something specific, do that first with only the facts it needs, then offer the setup in one line.
 
@@ -92,7 +92,7 @@ The assistant keeps this file. It stops the setup from asking twice.
 Finish with five lines at most: what is ready, where it lives, how to come back, what you assumed, and the next step. Then plan the first post of the kind they chose.
 
 ## 5. After an update
-Another skill sent you here because `studio/SETUP.md` is missing or shows another version than `VERSION`.
+First finish what the person asked. Then, in the same reply, do this. Another skill sent you here because `studio/SETUP.md` is missing or shows another version than `VERSION`.
 
 1. **A studio exists** (`studio/brand.json`) but `studio/SETUP.md` does not: it is from an older version. Do not start over. Work out the answers from the files, and ask only where it should live, if that is not clear.
 2. **The version differs:** read `whats-new.md` in this folder and take the entries newer than theirs. Tell the person in at most three lines what they can do now that they could not before. Skip fixes they would not notice. No newer entry: say nothing.
