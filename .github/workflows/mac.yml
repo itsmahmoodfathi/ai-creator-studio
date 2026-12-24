@@ -1,11 +1,8 @@
 name: mac
-# Separate from validate.yml: GitHub often has no free Mac machine, and that is not a failed test.
+# Started by hand (Actions, mac, Run workflow). GitHub often has no free Mac machine, and a run that never
+# starts would put a failed mark on a good commit.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
-  schedule:
-    - cron: "0 7 1 * *"
 permissions:
   contents: read
 jobs:
