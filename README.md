@@ -95,8 +95,8 @@ npx skills@latest add itsmahmoodfathi/ai-creator-studio
 
 ChatGPT on the web can plan and write with these skills, but it cannot make the videos.
 
-1. Download the skill zips you want from the [latest release](https://github.com/itsmahmoodfathi/ai-creator-studio/releases/latest) and unzip them.
-2. Create a Project (ChatGPT) or a Gem (Gemini) and add the `SKILL.md` files to it.
+1. Download the skill zips you want from the [latest release](https://github.com/itsmahmoodfathi/ai-creator-studio/releases/latest).
+2. **ChatGPT:** unzip them, create a Project, and add the `SKILL.md` files to it, plus `guided-setup.md` from the setup zip. **Gemini app** (personal account, on a computer): open **Skills**, **Create**, **Upload** and choose a zip as it is.
 3. Say: **"Follow the SKILL.md that fits my request. Set up my studio."**
 
 On ChatGPT Business, Enterprise and Edu you can upload each zip as a skill instead: **Plugins**, **Skills**, **Add**, **Upload from your computer**.
@@ -111,7 +111,21 @@ You do not need to know the terminal, and you do not need to create any folder f
 2. **Windows only:** install [Git for Windows](https://git-scm.com/download/win), keep every default answer, then restart the Claude app.
 3. Open the **Code** tab and choose any folder, for example Documents.
 4. Paste the install line, answer **yes** when it asks to run a command, and open a new session when it says it is done.
-5. Say **"set up my studio"**. It asks you a few questions, creates the folder, and tells you which one to open next time.
+5. Say **"set up my studio"**. It shows a few choices, sets everything up, and tells you how to come back next time.
+
+## Choose where it lives
+
+The first time, say **"set up my studio"** and pick what suits you. You can change it later: say **"change my setup"**.
+
+| Your choice | Good for | What happens |
+|---|---|---|
+| **On my computer** | Most people with a laptop | It creates a folder and works in it |
+| **In an AI project** | Web and phone | It gives you one file to add to a Claude or ChatGPT project |
+| **Both** | Laptop at home, phone outside | The folder is the main copy, and the project gets the file |
+| **In a private online repository** | People who already use GitHub | It saves the files there, after your yes |
+| **Just try it** | A quick look | Nothing is saved |
+
+Finished videos need the computer, because the recordings and ffmpeg are there. Ideas, scripts and post text work everywhere.
 
 ## What you can say
 
@@ -177,6 +191,8 @@ Your recordings and videos stay in your studio folder on your computer. The scri
 | Gemini CLI | `gemini extensions update ai-creator-studio` |
 | Copilot CLI | `copilot plugin update ai-creator-studio@itsmahmoodfathi` |
 | Others | `npx skills@latest update` |
+
+The first time you use it after an update, it tells you what is new and asks only what it does not know yet. It never overwrites your files.
 
 What changed: [CHANGELOG.md](CHANGELOG.md).
 

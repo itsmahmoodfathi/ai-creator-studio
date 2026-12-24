@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.0 (2026-12-24)
+- Guided setup: choose with clickable options where it lives (your computer, an AI project on the web or phone, both, or a private online repository), and move it later. After an update it tells you what is new and asks only new questions.
+
 ## 0.2.1 (2026-12-23)
 - Fixed Arabic captions and covers: the full stop is on the right side and lines that start with an English word read in order. The handle on the last carousel slide shows as @name.
 

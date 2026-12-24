@@ -5,6 +5,8 @@ description: 'Edits one vertical camera take of the creator (phone or camera) in
 
 # Camera take to short
 
+**First use, or after an update:** look for `studio/SETUP.md` in the studio folder (in an AI project it is a part of the one packed file). If it is missing, or its plugin version is not the one in `../studio-setup/VERSION`, follow `../studio-setup/references/guided-setup.md`. It is short, and a request the person already made comes first. Then continue here.
+
 **Shared tools:** `S` is `../studio-setup/scripts` and the craft notes are in `../studio-setup/references`, both relative to this SKILL.md. Use the full path when you run a command. On Windows, if `python3` is not found, use `py -3` or `python`.
 
 Read AGENTS.md and studio/taste.md first. Copy the take into posts/NNN-slug/media/ (originals are never changed).
