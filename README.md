@@ -46,6 +46,8 @@ Or type the two commands:
 ```
 Then open a new session and say **"set up my studio"**.
 
+**On the web (claude.ai/code):** a new cloud session does not keep a plugin you installed inside another one. Add it once to your account instead: open [claude.ai/customize/plugins](https://claude.ai/customize/plugins), add the marketplace `itsmahmoodfathi/plugins`, add **ai-creator-studio**, then start a new session.
+
 </details>
 
 <details>
@@ -198,7 +200,7 @@ What changed: [CHANGELOG.md](CHANGELOG.md).
 
 ## For AI assistants
 
-If a user gives you this link and asks you to install it, run the lines for the tool you are running in, in a shell:
+If a user gives you this link with any word like "install it", "get it", "نزّلها" or "ثبّتها", they want the plugin installed in the tool you are running in. Cloning or downloading the repository is not enough. Run the lines for your tool, in a shell:
 
 | You are | Run |
 |---|---|
